@@ -1,39 +1,39 @@
-/* Golden door intro — photo: public/couple/golden-door.png (899×1749) */
+/* Ivory gold door intro — photo: public/couple/ivory-door.png (936×1681) */
 .door-gate {
   position: absolute; inset: 0; z-index: 10;
   overflow: hidden;
-  background: #d9b98a;
-  --door: url('/couple/golden-door.png');
+  background: #f3e3cc;
+  --door: url('/couple/ivory-door.png');
 }
 /* the whole photo, fitted to screen height and centred */
 .door-scene {
   position: absolute;
   top: 0; left: 50%;
   height: 100dvh;
-  aspect-ratio: 899 / 1749;
+  aspect-ratio: 936 / 1681;
   min-width: 100vw;
   translate: -50% 0;
   background: var(--door) center / 100% 100%;
   perspective: 1600px;
 }
-@media (min-aspect-ratio: 899/1749) { .door-scene { min-width: 0 } }
+@media (min-aspect-ratio: 936/1681) { .door-scene { min-width: 0 } }
 
 /* light behind the doors */
-.door-glow, .door-leaf { position: absolute; top: 26%; height: 63.3% }
+.door-glow, .door-leaf { position: absolute; top: 28.1%; height: 64.8% }
 .door-glow {
-  left: 12.2%; width: 75.3%;
+  left: 17.1%; width: 65.8%;
   background: radial-gradient(ellipse at 50% 55%, #fffbe8, #f6dc95 45%, #b97a35);
 }
 .door-leaf {
-  width: 37.7%;
+  width: 32.9%;
   background-image: var(--door);
-  background-size: 265% 158%;
+  background-size: 304% 154.3%;
   backface-visibility: hidden;
   box-shadow: 0 0 0 #0000;
   transition: box-shadow 2s;
 }
-.door-leaf.left { left: 12.2%; background-position: 19.6% 70.7%; transform-origin: left center }
-.door-leaf.right { left: 49.9%; background-position: 80% 70.7%; transform-origin: right center }
+.door-leaf.left { left: 17.1%; background-position: 25.5% 79.9%; transform-origin: left center }
+.door-leaf.right { left: 50%; background-position: 74.5% 79.9%; transform-origin: right center }
 .is-open .door-leaf { box-shadow: 0 0 40px #0008 }
 
 .door-caption {

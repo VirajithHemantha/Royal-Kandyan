@@ -159,3 +159,5 @@
   .invitation-hero { min-height: 52vw }
 }
 
+
+.name-char { display: inline-block; font-style: normal }

@@ -42,11 +42,12 @@ export const Home: React.FC = () => {
         loop
       />
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {showIntro && (
           <IntroVideo 
             key="intro" 
             onStart={startMusic}
+            onReveal={() => setShowMain(true)}
             onComplete={() => { setShowIntro(false); setShowMain(true); }} 
           />
         )}
@@ -56,7 +57,7 @@ export const Home: React.FC = () => {
             key="main"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 2, ease: "easeInOut" }}
+            transition={{ duration: 0.4 }}
             className="relative z-10"
           >
             {/* Music Toggle Button */}

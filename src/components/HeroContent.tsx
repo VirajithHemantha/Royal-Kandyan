@@ -51,34 +51,26 @@ export const HeroContent: React.FC = () => {
       className="invitation-hero relative min-h-[100dvh] overflow-hidden"
       style={{ backgroundColor: '#f3e3c8' }}
     >
-      {/* Loading effect: image settles in from a soft zoom + blur */}
+      {/* Continues the intro: the scene opens out from the door-shaped arch */}
       <motion.img
         src="/couple/hero-bg.webp"
         alt="Sanuri and Thenuka at the golden mandap"
         fetchPriority="high"
         className="hero-art absolute inset-0 w-full h-full object-cover object-bottom"
-        initial={{ scale: 1.12, opacity: 0, filter: 'blur(8px)' }}
-        animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ clipPath: 'inset(28% 17% 7% 17% round 48% 48% 0 0)', scale: 1.08, filter: 'brightness(1.5)' }}
+        animate={{ clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0 0)', scale: 1, filter: 'brightness(1)' }}
+        transition={{ duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
       />
 
-      {/* Golden curtain that lifts away on load */}
+      {/* Ivory light bloom, like stepping through the opened doors */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 z-30 pointer-events-none flex items-center justify-center"
-        style={{ background: 'radial-gradient(circle, #fbf1de 0%, #f0dcb6 100%)' }}
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ duration: 1.2, delay: 0.6, ease: 'easeInOut' }}
-      >
-        <motion.div
-          initial={{ rotate: 0, scale: 0.8 }}
-          animate={{ rotate: 90, scale: 1.1 }}
-          transition={{ duration: 1.8, ease: 'easeOut' }}
-        >
-          <Mandala className="w-40 h-40 sm:w-56 sm:h-56" />
-        </motion.div>
-      </motion.div>
+        className="absolute inset-0 z-30 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at 50% 55%, #fffdf6 0%, #fbf1de 40%, #f3e3cc00 75%)' }}
+        initial={{ opacity: 1, scale: 0.6 }}
+        animate={{ opacity: 0, scale: 1.8 }}
+        transition={{ duration: 1.8, ease: 'easeOut' }}
+      />
 
       {/* Soft top glow so text reads on the image */}
       <div aria-hidden="true" className="hero-glow absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-[#fbf1de]/90 via-[#fbf1de]/60 to-transparent pointer-events-none" />
@@ -92,7 +84,8 @@ export const HeroContent: React.FC = () => {
       <div className="invitation-copy">
         <motion.div {...fadeUp(1)} className="invitation-heading">
           <svg viewBox="0 0 180 34" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M2 20h62m52 0h62M42 20q15 0 22-9m52 0q7 9 22 9" strokeWidth=".8"/>
+            <motion.path d="M2 20h62m52 0h62M42 20q15 0 22-9m52 0q7 9 22 9" strokeWidth=".8"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 1.6, ease: 'easeInOut' }}/>
             <path d="M28 20l-5-3-5 3 5 3zm124 0 5-3 5 3-5 3z" fill="currentColor"/>
             <g strokeWidth="1.6">
               <circle cx="83" cy="20" r="11"/><circle cx="97" cy="20" r="11"/>
@@ -105,21 +98,30 @@ export const HeroContent: React.FC = () => {
           {guest && <strong>Dear {guest},</strong>}
           You are warmly invited to celebrate<br />the wedding of
         </motion.p>
-        <motion.h1 {...fadeUp(1.5)} className="invitation-names">
-          Thenuka <span>&amp;</span> Sanuri
-        </motion.h1>
-        <motion.div {...fadeUp(1.75)} className="invitation-families">
+        <h1 className="invitation-names" aria-label="Thenuka & Sanuri">
+          {'Thenuka'.split('').map((c, i) => (
+            <motion.i key={'t' + i} className="name-char" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 1.6 + i * 0.07, duration: 0.7 }}>{c}</motion.i>
+          ))}{' '}
+          <motion.span initial={{ opacity: 0, scale: 0.4, rotate: -20 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ delay: 2.15, duration: 0.8, ease: 'backOut' }} style={{ display: 'inline-block' }}>&amp;</motion.span>{' '}
+          {'Sanuri'.split('').map((c, i) => (
+            <motion.i key={'s' + i} className="name-char" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 2.3 + i * 0.07, duration: 0.7 }}>{c}</motion.i>
+          ))}
+        </h1>
+        <motion.div {...fadeUp(3)} className="invitation-families">
           <p><em>Son of</em> Mr. &amp; Mrs. Rajapaksha</p>
           <p><em>Daughter of</em> Mr. &amp; Mrs. Rathnayake</p>
         </motion.div>
-        <motion.time {...fadeUp(2)} dateTime="2027-08-15" className="invitation-date">
+        <motion.time {...fadeUp(3.25)} dateTime="2027-08-15" className="invitation-date">
           <span className="date-side left">Sunday</span>
           <span className="date-medal"><b>15</b><small>2027</small></span>
           <span className="date-side right">August</span>
         </motion.time>
       </div>
       <motion.button type="button" className="hero-scroll" aria-label="Scroll to wedding details"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.25 }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6 }}
         onClick={event => event.currentTarget.closest('section')?.nextElementSibling?.scrollIntoView({
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         })}>
