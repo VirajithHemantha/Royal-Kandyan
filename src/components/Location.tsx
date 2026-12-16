@@ -45,7 +45,7 @@ export const Location: React.FC = () => {
             className="w-full lg:w-1/2 aspect-[4/3] sm:aspect-[16/9] lg:aspect-[4/3] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-4 sm:border-8 border-white bg-white"
           >
             <img 
-              src="/Sepia Sketch of The Kingsbury Hotel.png" 
+              src="/kingsbury-sketch.webp" 
               alt="The Kingsbury" 
               className="w-full h-full object-cover"
             />

@@ -141,7 +141,7 @@ export function WeddingDetails() {
               src="https://maps.google.com/maps?q=The%20Kingsbury%2C%2048%20Janadhipathi%20Mawatha%2C%20Colombo%2001&z=15&output=embed" />
           ) : (
             <button className="map-cover" onClick={() => setShowMap(true)}>
-              <img src="/Sepia Sketch of The Kingsbury Hotel.png" alt="Sepia sketch of The Kingsbury in Colombo" loading="lazy" width="1774" height="887" />
+              <img src="/kingsbury-sketch.webp" alt="Sepia sketch of The Kingsbury in Colombo" loading="lazy" width="1400" height="700" />
               <span><MapPin size={16} /> Explore the map</span>
             </button>
           )}
@@ -204,7 +204,7 @@ export function WeddingDetails() {
         <p className="lamp-blessing">Two hearts, one path,<br />forever begins here</p>
         <h2>Thenuka <em>&amp;</em> Sanuri</h2>
         <small>15 · 08 · 2027 · The Kingsbury, Colombo</small>
-        <img className="lamp-hotel" src="/Sepia Sketch of The Kingsbury Hotel.png" alt="" aria-hidden="true" />
+        <img className="lamp-hotel" src="/kingsbury-sketch.webp" alt="" aria-hidden="true" />
         <button aria-label="Back to the invitation" onClick={() => window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})}><ArrowUp size={18} /></button>
         <p className="lamp-credit"><em>Royal Kandyan</em> · crafted with love by <a href="https://wa.me/94707819074" target="_blank" rel="noreferrer">invitemint</a></p>
       </footer>

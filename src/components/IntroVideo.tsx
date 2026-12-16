@@ -61,7 +61,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart, onR
             className="absolute inset-0 w-full h-full bg-black z-0"
             initial={{ opacity: 0 }}
             animate={flash ? { opacity: 1, scale: 1.08, filter: 'brightness(1.35) blur(2px)' } : { opacity: showVideo ? 1 : 0 }}
-            transition={{ duration: flash ? 1.1 : 0.8, ease: 'easeIn' }}
+            transition={{ duration: flash ? 1.1 : 0.15, ease: 'easeIn' }}
           >
             <video
               ref={videoRef}
