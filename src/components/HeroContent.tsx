@@ -6,11 +6,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 
 const GOLD = '#b8863b';
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, delay, ease: 'easeOut' as const },
-});
+const fadeUp = (_delay: number) => ({});
 
 /* Ornamental mandala ring drawn in SVG (gold line-art) */
 const Mandala: React.FC<{ className?: string }> = ({ className }) => (
@@ -57,19 +53,6 @@ export const HeroContent: React.FC = () => {
         alt="Sanuri and Thenuka at the golden mandap"
         fetchPriority="high"
         className="hero-art absolute inset-0 w-full h-full object-cover object-bottom"
-        initial={{ clipPath: 'inset(28% 17% 7% 17% round 48% 48% 0 0)', scale: 1.08, filter: 'brightness(1.5)' }}
-        animate={{ clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0 0)', scale: 1, filter: 'brightness(1)' }}
-        transition={{ duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
-      />
-
-      {/* Ivory light bloom, like stepping through the opened doors */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 z-30 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 50% 55%, #fffdf6 0%, #fbf1de 40%, #f3e3cc00 75%)' }}
-        initial={{ opacity: 1, scale: 0.6 }}
-        animate={{ opacity: 0, scale: 1.8 }}
-        transition={{ duration: 1.8, ease: 'easeOut' }}
       />
 
       {/* Soft top glow so text reads on the image */}
@@ -85,7 +68,7 @@ export const HeroContent: React.FC = () => {
         <motion.div {...fadeUp(1)} className="invitation-heading">
           <svg viewBox="0 0 180 34" fill="none" stroke="currentColor" aria-hidden="true">
             <motion.path d="M2 20h62m52 0h62M42 20q15 0 22-9m52 0q7 9 22 9" strokeWidth=".8"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 1.6, ease: 'easeInOut' }}/>
+              initial={false} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 1.6, ease: 'easeInOut' }}/>
             <path d="M28 20l-5-3-5 3 5 3zm124 0 5-3 5 3-5 3z" fill="currentColor"/>
             <g strokeWidth="1.6">
               <circle cx="83" cy="20" r="11"/><circle cx="97" cy="20" r="11"/>
@@ -100,13 +83,13 @@ export const HeroContent: React.FC = () => {
         </motion.p>
         <h1 className="invitation-names" aria-label="Thenuka & Sanuri">
           {'Thenuka'.split('').map((c, i) => (
-            <motion.i key={'t' + i} className="name-char" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+            <motion.i key={'t' + i} className="name-char" initial={false}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 1.6 + i * 0.07, duration: 0.7 }}>{c}</motion.i>
           ))}{' '}
-          <motion.span initial={{ opacity: 0, scale: 0.4, rotate: -20 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          <motion.span initial={false} animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 2.15, duration: 0.8, ease: 'backOut' }} style={{ display: 'inline-block' }}>&amp;</motion.span>{' '}
           {'Sanuri'.split('').map((c, i) => (
-            <motion.i key={'s' + i} className="name-char" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+            <motion.i key={'s' + i} className="name-char" initial={false}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 2.3 + i * 0.07, duration: 0.7 }}>{c}</motion.i>
           ))}
         </h1>
@@ -121,7 +104,7 @@ export const HeroContent: React.FC = () => {
         </motion.time>
       </div>
       <motion.button type="button" className="hero-scroll" aria-label="Scroll to wedding details"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6 }}
+        initial={false} animate={{ opacity: 1 }} transition={{ delay: 3.6 }}
         onClick={event => event.currentTarget.closest('section')?.nextElementSibling?.scrollIntoView({
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         })}>

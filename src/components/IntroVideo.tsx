@@ -65,7 +65,8 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart, onR
           >
             <video
               ref={videoRef}
-              src="/Bride_and_groom_walking_ee1941aa.mp4"
+              src="/intro-walk.mp4"
+              poster="/intro-walk-poster.webp"
               muted={true}
               playsInline
               preload="auto"
