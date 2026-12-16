@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Heart, Music, Camera, Utensils, PartyPopper } from 'lucide-react';
 
-const events = [
-  { time: '10:00 AM', title: 'Guest Arrival', icon: Heart, desc: 'Welcoming our loved ones to Seetha Banquet Halls' },
+export const events = [
+  { time: '10:00 AM', title: 'Guest Arrival', icon: Heart, desc: 'Welcoming our loved ones to The Kingsbury' },
   { time: '10:20 AM', title: 'Poruwa Ceremony', icon: Music, desc: 'The traditional exchange of vows' },
   { time: '11:30 AM', title: 'Champagne Toast', icon: PartyPopper, desc: 'Raising a glass to the new couple' },
   { time: '12:30 PM', title: 'Wedding Feast', icon: Utensils, desc: 'A celebratory lunch in the Grand Ballroom' },

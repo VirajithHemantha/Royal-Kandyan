@@ -27,7 +27,7 @@ export const GuestGreeting: React.FC = () => {
   }
 
   return (
-    <div className="w-full bg-[#fbf8f1] flex justify-center items-center py-12 px-4 z-20 relative">
+    <div className="w-full flex justify-center items-center py-12 px-4 z-20 relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

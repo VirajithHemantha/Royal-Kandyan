@@ -11,7 +11,7 @@ export const CornerFlowers: React.FC<CornerFlowersProps> = ({
   position = 'all',
   opacity = 0.9,
   scale = 1
-}) => {
+}: CornerFlowersProps) => {
   const corners = {
     'top-left': 'top-0 left-0 rotate-0',
     'top-right': 'top-0 right-0 rotate-90',

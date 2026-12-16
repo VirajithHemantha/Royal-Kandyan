@@ -2,15 +2,9 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { FloatingPetals } from '../components/FloatingPetals';
-import { Footer } from '../components/Footer';
+import { WeddingDetails } from '../components/WeddingDetails';
 import { IntroVideo } from '../components/IntroVideo';
 import { HeroContent } from '../components/HeroContent';
-import { CoupleDetails } from '../components/CoupleDetails';
-import { SacredUnion } from '../components/SacredUnion';
-import { Countdown } from '../components/Countdown';
-import { GuestGreeting } from '../components/GuestGreeting';
-import { Rsvp } from '../components/Rsvp';
-import { Location } from '../components/Location';
 
 export const Home: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
@@ -18,7 +12,6 @@ export const Home: React.FC = () => {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const weddingDate = new Date('2026-11-19T10:00:00');
 
   const startMusic = () => {
     if (audioRef.current && !isMusicPlaying) {
@@ -68,6 +61,7 @@ export const Home: React.FC = () => {
           >
             {/* Music Toggle Button */}
             <button
+              aria-label={isMusicPlaying ? 'Pause music' : 'Play music'}
               onClick={toggleMusic}
               className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-stone-800 hover:text-brand-champagne transition-all active:scale-90 shadow-2xl group"
             >
@@ -77,17 +71,7 @@ export const Home: React.FC = () => {
 
             <HeroContent />
             
-            {/* Added GuestGreeting after HeroContent */}
-            <GuestGreeting />
-            
-            <Countdown targetDate={weddingDate} />
-
-            <CoupleDetails />
-            <SacredUnion />
-            <Location />
-            <Rsvp />
-
-            <Footer />
+            <WeddingDetails />
           </motion.main>
         )}
       </AnimatePresence>

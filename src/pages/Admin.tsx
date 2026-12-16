@@ -44,7 +44,7 @@ ${generatedLink}
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ Tharindu & Rashmi`;
+❤️ Thenuka & Sanuri`;
 
   const copyToClipboard = async (text: string, setCopied: React.Dispatch<React.SetStateAction<boolean>>) => {
     try {

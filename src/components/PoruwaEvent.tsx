@@ -39,7 +39,7 @@ export const PoruwaEvent: React.FC = () => {
                     <Calendar className="w-5 h-5 text-poruwa-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">2026 නොවැම්බර් 19 බ්රහස්පතින්දා</h4>
+                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">2027 අගෝස්තු 15 ඉරිදා</h4>
                     <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">සීතා උත්සව ශාලාව පිළිමතලාව</p>
                   </div>
                 </div>

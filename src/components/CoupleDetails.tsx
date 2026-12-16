@@ -1,69 +1,50 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
+const Person: React.FC<{ role: string; name: string; parents: string; from: number }> = ({ role, name, parents, from }) => (
+  <motion.div
+    initial={{ opacity: 0, x: from }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1, delay: 0.2 }}
+    className="flex flex-col items-center text-center"
+  >
+    <span className="text-[#d28b3d] uppercase tracking-[0.2em] text-[12px] sm:text-[16px] font-bold font-sans mb-1">{role}</span>
+    <h3 className="text-[#d28b3d] font-script font-normal text-[3rem] sm:text-[4.5rem] leading-tight">{name}</h3>
+    <p className="text-[#333333] text-[13px] sm:text-[18px] font-sans mt-1">{parents}</p>
+  </motion.div>
+);
+
 export const CoupleDetails: React.FC = () => {
   return (
-    <div className="w-full flex justify-center bg-[#fdfaf5] overflow-hidden">
-      <div 
-        className="relative w-full max-w-[864px] aspect-[864/1821]"
-        style={{
-          backgroundImage: `url('/ChatGPT Image Aug 11, 2026, 01_01_47 AM.webp')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        {/* Top Titles */}
-        <motion.div 
+    <section className="w-full flex justify-center overflow-hidden py-16 sm:py-24 px-8">
+      <div className="w-full max-w-[864px] flex flex-col items-center gap-6 sm:gap-10">
+        <motion.span
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="absolute top-[6%] sm:top-[10%] left-0 w-full text-center flex flex-col items-center"
+          className="text-[#d28b3d] uppercase tracking-[0.3em] text-[16px] sm:text-[22px] font-semibold font-sans"
         >
-          <span className="text-[#d28b3d] uppercase tracking-[0.3em] text-[4vw] sm:text-[20px] md:text-[24px] font-semibold font-sans mb-1 sm:mb-2 drop-shadow-sm">
-            The Protagonists
-          </span>
-        </motion.div>
+          The Protagonists
+        </motion.span>
 
-        {/* Groom Details */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="absolute top-[20%] sm:top-[32%] left-[2%] sm:left-[8%] w-[42%] sm:w-[40%] text-center flex flex-col items-center"
-        >
-          <span className="text-[#d28b3d] uppercase tracking-[0.2em] text-[3vw] sm:text-[16px] md:text-[18px] font-bold font-sans mb-2 sm:mb-4 drop-shadow-sm">
-            The Groom
-          </span>
-          <h3 className="text-[#d28b3d] font-script font-normal text-[10vw] sm:text-[4rem] md:text-[5rem] tracking-normal mb-3 sm:mb-6 drop-shadow-sm flex flex-col items-center">
-            <span>Tharindu</span>
-          </h3>
-          <div className="text-[#333333] font-serif text-[2.5vw] sm:text-[18px] md:text-[22px] space-y-1 sm:space-y-2 drop-shadow-sm">
-            <p className="text-[2.5vw] sm:text-[18px] md:text-[20px] font-sans mt-2">Beloved son of Mr. & Mrs. Rajapaksha</p>
-          </div>
-        </motion.div>
+        <Person role="The Groom" name="Thenuka" parents="Beloved son of Mr. & Mrs. Rajapaksha" from={-30} />
 
-        {/* Bride Details */}
-        <motion.div 
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+        <motion.img
+          src="/couple/standing.webp"
+          alt="Sanuri and Thenuka"
+          loading="lazy"
+          className="w-[70%] max-w-[380px] object-contain"
+          style={{ filter: 'drop-shadow(0 14px 20px rgba(120,80,30,0.25))' }}
+          initial={{ opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="absolute top-[60%] sm:top-[64%] right-[5%] w-[40%] text-center flex flex-col items-center"
-        >
-          <span className="text-[#d28b3d] uppercase tracking-[0.2em] text-[3vw] sm:text-[16px] md:text-[18px] font-bold font-sans mb-2 sm:mb-4 drop-shadow-sm">
-            The Bride
-          </span>
-          <h3 className="text-[#d28b3d] font-script font-normal text-[10vw] sm:text-[4rem] md:text-[5rem] tracking-normal mb-3 sm:mb-6 drop-shadow-sm flex flex-col items-center">
-            <span>Rashmi</span>
-          </h3>
-          <div className="text-[#333333] font-serif text-[2.5vw] sm:text-[18px] md:text-[22px] space-y-1 sm:space-y-2 drop-shadow-sm">
-            <p className="text-[2.5vw] sm:text-[18px] md:text-[20px] font-sans mt-2">Beloved daughter of Mr. & Mrs. Rathnayake</p>
-          </div>
-        </motion.div>
+          transition={{ duration: 1.2 }}
+        />
+
+        <Person role="The Bride" name="Sanuri" parents="Beloved daughter of Mr. & Mrs. Rathnayake" from={30} />
       </div>
-    </div>
+    </section>
   );
 };

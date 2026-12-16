@@ -1,5 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import './IntroDoor.css';
+
+const CLIP_SECONDS = 4;     // use only the first 4 seconds of the clip
+const PLAYBACK_RATE = 0.5;  // half speed → plays for about 8 seconds
 
 interface IntroVideoProps {
   onComplete: () => void;
@@ -10,19 +14,27 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart }) =
   const [showVideo, setShowVideo] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const endedRef = useRef(false);
+  const [doorsGone, setDoorsGone] = useState(false);
 
   const handleEnter = () => {
     onStart();
     if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.playbackRate = PLAYBACK_RATE;
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
         playPromise.catch(e => console.log("Video play failed:", e));
       }
     }
     setShowVideo(true);
+    setTimeout(() => setDoorsGone(true), 2300);
   };
 
   const handleVideoEnd = () => {
+    if (endedRef.current) return;
+    endedRef.current = true;
+    videoRef.current?.pause();
     setIsExiting(true);
     setTimeout(() => {
       onComplete();
@@ -47,80 +59,59 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete, onStart }) =
           >
             <video
               ref={videoRef}
-              src="/Bride_and_groom_smiling_202608032023.mp4"
+              src="/Bride_and_groom_walking_ee1941aa.mp4"
               muted={true}
               playsInline
               preload="auto"
+              onLoadedMetadata={e => { e.currentTarget.defaultPlaybackRate = PLAYBACK_RATE; e.currentTarget.playbackRate = PLAYBACK_RATE; }}
+              onTimeUpdate={e => { if (e.currentTarget.currentTime >= CLIP_SECONDS) handleVideoEnd(); }}
               onEnded={handleVideoEnd}
               className="w-full h-full object-cover"
             />
           </motion.div>
 
           <AnimatePresence>
-            {!showVideo && (
-              <motion.div 
-                key="landing"
-                initial={{ opacity: 1 }}
+            {!doorsGone && (
+              <motion.div
+                key="doors"
+                className={`door-gate${showVideo ? ' is-open' : ''}`}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.8 }}
-                className="absolute inset-0 w-full h-full flex flex-col items-center justify-center z-10 bg-[#fbf8f1]"
+                transition={{ duration: 0.6 }}
               >
-                {/* Image Background */}
-                <div className="absolute inset-0 w-full h-full overflow-hidden">
-                  <img
-                    src="/ChatGPT Image Aug 4, 2026, 04_16_30 PM.webp"
-                    alt="Invitation Background"
-                    className="w-full h-full object-cover object-center"
-                  />
+                <div className="door-scene">
+                  <div className="door-glow" aria-hidden="true" />
+                  {(['left', 'right'] as const).map(side => (
+                    <motion.div
+                      key={side}
+                      className={`door-leaf ${side}`}
+                      animate={{ rotateY: showVideo ? (side === 'left' ? -100 : 100) : 0 }}
+                      transition={{ duration: 2.2, ease: [0.45, 0, 0.2, 1], delay: 0.2 }}
+                      aria-hidden="true"
+                    />
+                  ))}
                 </div>
-
-                {/* Content */}
-                <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 w-full h-full">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 1 }}
-                    className="flex flex-col items-center"
-                  >
-                    <p className="text-[#d28b3d] font-serif tracking-[0.2em] uppercase text-xs sm:text-sm mb-6">
-                      The Wedding Of
-                    </p>
-                    
-                    <h1 
-                      className="text-[#d28b3d] font-medium leading-none -mb-2 sm:-mb-4"
-                      style={{ fontFamily: "'Great Vibes', cursive", fontSize: "clamp(3.5rem, 15vw, 6rem)" }}
-                    >
-                      Rashmi
-                    </h1>
-                    
-                    <span 
-                      className="text-[#d28b3d] text-3xl sm:text-5xl my-2"
-                      style={{ fontFamily: "'Great Vibes', cursive" }}
-                    >
-                      &
-                    </span>
-                    
-                    <h1 
-                      className="text-[#d28b3d] font-medium leading-none mb-8 mt-1"
-                      style={{ fontFamily: "'Great Vibes', cursive", fontSize: "clamp(3.5rem, 15vw, 6rem)" }}
-                    >
-                      Tharindu
-                    </h1>
-
-                    <div className="text-[#d28b3d] font-serif text-sm sm:text-base tracking-[0.3em] font-medium mb-12">
-                      19 . 11 . 2026
-                    </div>
-
+                <motion.div
+                  className="door-caption"
+                  animate={{ opacity: showVideo ? 0 : 1 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <p>The wedding of</p>
+                  <h1>Sanuri <em>&amp;</em> Thenuka</h1>
+                  <small>15 · 08 · 2027</small>
+                  {!showVideo && (
                     <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      type="button"
+                      className="door-open-btn"
                       onClick={handleEnter}
-                      className="px-8 py-3 bg-white/40 border border-[#d28b3d] text-[#d28b3d] font-serif tracking-[0.2em] uppercase text-[10px] sm:text-xs hover:bg-[#d28b3d] hover:text-white transition-all duration-500 rounded-none backdrop-blur-sm shadow-md"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.8, duration: 0.8 }}
+                      whileTap={{ scale: 0.95 }}
                     >
                       Open Invitation
                     </motion.button>
-                  </motion.div>
-                </div>
+                  )}
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>

@@ -18,8 +18,8 @@ export const AddressesSection: React.FC = () => {
     },
     poruwa: {
       title: 'Ceremony & Reception',
-      name: 'Seetha Banquet Halls',
-      address: 'Pilimathalawa, Sri Lanka',
+      name: 'The Kingsbury',
+      address: '48 Janadhipathi Mawatha, Colombo 01, Sri Lanka',
       note: 'Ceremony begins at 10:20 AM',
     },
     homecoming: {

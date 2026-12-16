@@ -3,21 +3,11 @@ import { motion } from 'motion/react';
 import { Navigation, MapPin } from 'lucide-react';
 
 export const Location: React.FC = () => {
-  const mapUrl = `https://maps.google.com/maps?q=Seetha%20Uthsawa%20Shalawa%2C%20Pilimathalawa&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-  const liveLocationUrl = "https://maps.app.goo.gl/vFrsLct5QXRgxPov9";
+  const mapUrl = `https://maps.google.com/maps?q=The%20Kingsbury%2C%2048%20Janadhipathi%20Mawatha%2C%20Colombo%2001&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const liveLocationUrl = "https://www.google.com/maps/search/?api=1&query=The%20Kingsbury%2C%2048%20Janadhipathi%20Mawatha%2C%20Colombo%2001";
 
   return (
     <section className="relative w-full overflow-hidden py-20 lg:py-32">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="/ChatGPT Image Aug 11, 2026, 01_19_32 AM.webp" 
-          alt="Location Background"
-          className="w-full h-full object-cover object-center" 
-        />
-        {/* Light elegant overlay to ensure text remains perfectly readable */}
-        <div className="absolute inset-0 bg-[#fdfaf5]/40 backdrop-blur-[2px]" />
-      </div>
 
       <div className="max-w-[75rem] mx-auto px-6 relative z-10 flex flex-col items-center">
         
@@ -37,10 +27,10 @@ export const Location: React.FC = () => {
             <div className="w-12 sm:w-20 h-[1px] bg-[#d28b3d]/60" />
           </div>
           <h2 className="text-[#3b2a1a] font-serif text-4xl sm:text-5xl lg:text-[4rem] tracking-tight leading-none drop-shadow-sm mb-3">
-            Seetha Banquet Halls
+            The Kingsbury
           </h2>
           <p className="text-[#1a1005] font-serif text-lg sm:text-2xl tracking-widest text-[#3b2a1a]/80">
-            Pilimathalawa
+            Colombo
           </p>
         </motion.div>
 
@@ -55,8 +45,8 @@ export const Location: React.FC = () => {
             className="w-full lg:w-1/2 aspect-[4/3] sm:aspect-[16/9] lg:aspect-[4/3] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-4 sm:border-8 border-white bg-white"
           >
             <img 
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDJS9gg_02RrfTyKLhcep7EggukcY5ZHPngmk7izkoM79sg2Dc-byj-po&s=10" 
-              alt="Seetha Banquet Halls" 
+              src="/Sepia Sketch of The Kingsbury Hotel.png" 
+              alt="The Kingsbury" 
               className="w-full h-full object-cover"
             />
           </motion.div>
@@ -73,7 +63,7 @@ export const Location: React.FC = () => {
             <div className="absolute inset-0 bg-[#d28b3d]/10 mix-blend-multiply pointer-events-none z-10 transition-opacity duration-700 group-hover:opacity-0" />
             
             <iframe
-              title="Seetha Banquet Halls Location"
+              title="The Kingsbury Location"
               src={mapUrl}
               width="100%"
               height="100%"

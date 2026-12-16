@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer aria-label="Footer" className="relative py-20 sm:py-28 px-6 text-center overflow-hidden bg-white">
+    <footer aria-label="Footer" className="relative py-20 sm:py-28 px-6 text-center overflow-hidden">
       <div className="pointer-events-none absolute inset-0 opacity-[0.18]" style={{ background: "radial-gradient(ellipse 80% 55% at 50% 0%, #E8C547, #D4AF37 30%, transparent 65%)" }} aria-hidden="true" />
       <div className="pointer-events-none absolute rounded-full" aria-hidden="true" style={{ width: "2px", height: "2px", top: "18%", left: "12%", background: "rgb(232, 197, 71)", boxShadow: "rgb(232, 197, 71) 0px 0px 6px", transform: "scale(1.10867)" }} />
       <div className="pointer-events-none absolute rounded-full" aria-hidden="true" style={{ width: "1.5px", height: "1.5px", top: "62%", left: "88%", background: "rgb(232, 197, 71)", boxShadow: "rgb(232, 197, 71) 0px 0px 4.5px", transform: "scale(0.503558)" }} />
@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
           With Love, Until Then
         </h2>
         <p className="font-sans text-[11px] font-light tracking-[0.35em] uppercase mb-7 text-gray-500">
-          19/11/2026
+          15/08/2027
         </p>
         
         <div>
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
         </div>
         
         <p className="font-display mt-6 text-base sm:text-lg font-light italic text-[#d28b3d]">
-          Rashmi & Tharindu
+          Sanuri & Thenuka
         </p>
         <div className="mt-8">
           <p className="text-[#d28b3d] text-xs font-sans tracking-wider">

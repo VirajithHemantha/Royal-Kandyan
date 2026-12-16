@@ -80,9 +80,9 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl font-display font-medium text-[#d28b3d] tracking-tight leading-[1.1] mb-2 sm:mb-3 drop-shadow-sm">
-                  Rashmi <br />
+                  Sanuri <br />
                   <span className="text-xl sm:text-3xl text-[#cccccc] italic font-light my-1 block">&</span>
-                  Tharindu
+                  Thenuka
                 </h2>
 
                 <div className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent via-[#cccccc] to-transparent mx-auto my-3 sm:my-5" />
@@ -91,7 +91,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                   Request the honor of your presence
                 </p>
                 <p className="text-base sm:text-2xl font-serif text-[#d28b3d] tracking-[0.2em] mt-1 drop-shadow-sm leading-none font-semibold">
-                  19 • 11 • 2026
+                  15 • 08 • 2027
                 </p>
               </motion.div>
 
