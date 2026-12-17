@@ -2,30 +2,12 @@ import React, { useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 
 const galleryImages = [
-  {
-    id: 1,
-    src: "/my/jonathan-borba-WBdYdKyUyT0-unsplash.webp",
-  },
-  {
-    id: 2,
-    src: "/my/jonathan-borba-sYVvnpTcRrA-unsplash.webp",
-  },
-  {
-    id: 3,
-    src: "/my/jonathan-borba-uNJQnlZHIZU-unsplash.webp",
-  },
-  {
-    id: 4,
-    src: "/my/jonathan-borba-zRWlTBnZgYE-unsplash.webp",
-  },
-  {
-    id: 5,
-    src: "/my/natali-hordiiuk-z61SlouWhwU-unsplash.webp",
-  },
-  {
-    id: 6,
-    src: "/my/pexels-framesbygaurav-37380245.webp",
-  }
+  { id: 1, src: "/couple/standing.webp" },
+  { id: 2, src: "/couple/beach.webp" },
+  { id: 3, src: "/couple/mandap.webp" },
+  { id: 4, src: "/couple/picnic.webp" },
+  { id: 5, src: "/couple/rain.webp" },
+  { id: 6, src: "/couple/seated.webp" },
 ];
 
 export const Gallery: React.FC = () => {
@@ -86,7 +68,7 @@ export const Gallery: React.FC = () => {
               className="group relative flex-none w-[82vw] sm:w-full snap-center sm:snap-align-none mb-0 sm:mb-6 xl:mb-8 break-inside-avoid text-left focus:outline-none"
               initial={{ opacity: 0, x: -30 }} // Loading from left to right
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.8, delay: index * 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
               <div 
