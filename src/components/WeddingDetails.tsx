@@ -92,9 +92,9 @@ function WeddingClock() {
 function Album() {
   const [page, setPage] = useState(0);
   const portraits = [
-    { pose: 'beach', caption: 'Sunset smiles', alt: 'laughing on the beach at sunset' },
-    { pose: 'rain', caption: 'One umbrella', alt: 'sharing an umbrella in the rain' },
-    { pose: 'picnic', caption: 'Among the hills', alt: 'enjoying a picnic in the tea hills' },
+    { pose: 'beach', src: '/couple/beach.webp', caption: 'Sunset smiles', alt: 'laughing on the beach at sunset' },
+    { pose: 'rain', src: '/couple/rain.webp', caption: 'One umbrella', alt: 'sharing an umbrella in the rain' },
+    { pose: 'picnic', src: '/couple/picnic.webp', caption: 'Among the hills', alt: 'enjoying a picnic in the tea hills' },
   ];
   const turn = (step: number) => setPage(p => (p + step + portraits.length) % portraits.length);
   return (
@@ -109,9 +109,9 @@ function Album() {
         </div>
       </div>
       <button className="prints" aria-label="Turn to next portrait" onClick={() => turn(1)}>
-        {portraits.map(({pose, caption, alt}, i) => (
+        {portraits.map(({pose, src, caption, alt}, i) => (
           <span key={pose} aria-hidden={i !== page}>
-            <img loading="lazy" src={'/couple/' + pose + '.webp'} alt={'Thenuka and Sanuri ' + alt} />
+            <img loading="lazy" src={src} alt={'Thenuka and Sanuri ' + alt} />
             {caption}
           </span>
         ))}
